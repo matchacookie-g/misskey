@@ -30,6 +30,7 @@ const props = withDefaults(defineProps<{
 	mode: 'relative',
 });
 
+// eslint-disable-next-line vue/no-setup-props-reactivity-loss
 // bscone: keep time reactive so it follows prop changes (e.g. updatedAt after note editing)
 const _time = computed(() => parseTime(props.time));
 const invalid = computed(() => Number.isNaN(_time.value));
