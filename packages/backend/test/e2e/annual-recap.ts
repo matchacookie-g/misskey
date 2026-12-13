@@ -56,7 +56,6 @@ describe('i/annual-recap', () => {
 	});
 
 	test('counts poll-only quotes and buffered reactions', async () => {
-
 		const notes = db.getRepository(MiNote);
 		const save = (data: Partial<MiNote>) => notes.save({
 			id: id('2022-02-01'), userId: owner.id, visibility: 'public', text: 'note', ...data,
