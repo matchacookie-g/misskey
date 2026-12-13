@@ -315,6 +315,57 @@ export class QueryService {
 		}
 	}
 
+	/** Apply current content visibility before searching or returning clip items. Requires the author's `user` join. */
+	public generateNoteContentVisibilityQuery(q: SelectQueryBuilder<any>, me: { id: MiUser['id'] } | null, authenticatedPublicExport = false, enforceAuthorVisibility = false): void {
+		if (me == null && !authenticatedPublicExport && this.meta.ugcVisibilityForVisitor === 'none') {
+			q.andWhere('1=0');
+			return;
+		}
+
+		const timestamp = `(SELECT SUM((POSITION(SUBSTRING(note.id FROM i FOR 1) IN '0123456789abcdefghijklmnopqrstuvwxyz') - 1)::numeric * POWER(36::numeric, 8 - i)) FROM generate_series(1, 8) AS i) + 946684800000`;
+		const allowsByAge = (setting: string) => new Brackets(qb => qb
+			.where(`${setting} IS NULL`)
+			.orWhere(`${timestamp} > CASE WHEN ${setting} <= 0 THEN CAST(:noteVisibilityNow AS bigint) ELSE 0 END + CAST(${setting} AS bigint) * 1000`));
+		const isPublic = 'note.visibility IN (\'public\', \'home\')';
+		const publiclyVisible = new Brackets(qb => qb
+			.where(isPublic)
+			.andWhere(allowsByAge('user.makeNotesFollowersOnlyBefore')));
+		const visibleByAge = allowsByAge('user.makeNotesHiddenBefore');
+		q.setParameter('noteVisibilityNow', Date.now());
+
+		if (me == null) {
+			q.andWhere('user.requireSigninToViewContents = FALSE').andWhere(visibleByAge).andWhere(publiclyVisible);
+			if (!authenticatedPublicExport && this.meta.ugcVisibilityForVisitor === 'local') q.andWhere('user.host IS NULL');
+			return;
+		}
+
+		const following = this.followingsRepository.createQueryBuilder('contentFollowing')
+			.select('1')
+			.where('contentFollowing.followerId = :contentViewerId')
+			.andWhere('contentFollowing.followeeId = note.userId');
+		const isFollowerOrAddressed = new Brackets(qb => qb
+			.where('note.replyUserId = :contentViewerId')
+			.orWhere(':contentViewerIds <@ note.mentions')
+			.orWhere(`EXISTS (${following.getQuery()})`));
+		const visibleToViewer = new Brackets(qb => qb
+			.where(publiclyVisible)
+			.orWhere(new Brackets(qb => qb
+				.where('note.visibility = \'specified\'')
+				.andWhere(':contentViewerIds <@ note.visibleUserIds')))
+			.orWhere(new Brackets(qb => qb
+				.where('note.visibility IN (\'public\', \'home\', \'followers\')')
+				.andWhere(isFollowerOrAddressed))));
+
+		q.andWhere(new Brackets(qb => {
+			if (enforceAuthorVisibility) {
+				qb.where(visibleByAge).andWhere(visibleToViewer);
+			} else {
+				qb.where('note.userId = :contentViewerId')
+					.orWhere(new Brackets(qb => qb.where(visibleByAge).andWhere(visibleToViewer)));
+			}
+		})).setParameters({ contentViewerId: me.id, contentViewerIds: [me.id] });
+	}
+
 	@bindThis
 	public generateMutedUserRenotesQueryForNotes(q: SelectQueryBuilder<any>, me: { id: MiUser['id'] }): void {
 		const mutingQuery = this.renoteMutingsRepository.createQueryBuilder('renote_muting')
@@ -384,7 +435,7 @@ export class QueryService {
 				.where(`${user}.id IS NULL`) // そもそもreplyやrenoteではない、もしくはleftjoinなどでuserが存在しなかった場合を考慮
 				.orWhere(`${user}.isSuspended = FALSE`));
 			q
-				.andWhere('user.isSuspended = FALSE')
+				.andWhere('"user"."isSuspended" = FALSE')
 				.andWhere(brakets('replyUser'))
 				.andWhere(brakets('renoteUser'));
 		}

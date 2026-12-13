@@ -29,7 +29,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 		</button>
 		<span v-else-if="updatedAt" style="margin-right: 0.5em;" :title="i18n.ts.edited"><i class="ti ti-pencil"></i></span>
 		<div v-if="mock">
-			<MkTime :time="note.createdAt" colored/>
+			<time v-if="props.recap" :datetime="note.createdAt">{{ new Date(note.createdAt).toLocaleDateString() }}</time>
+			<MkTime v-else :time="note.createdAt" colored/>
 		</div>
 		<MkA v-else :to="notePage(note)">
 			<MkTime :time="note.createdAt" colored/>
@@ -58,6 +59,7 @@ const props = defineProps<{
 	note: Misskey.entities.Note;
 	updatedAt?: string | null;
 	visibility?: Misskey.entities.Note['visibility'];
+	recap?: boolean;
 }>();
 
 const mock = inject(DI.mock, false);
