@@ -13663,4 +13663,1068 @@ export interface Locale extends ILocale {
          */
         "mfm": string;
     };
+    "_abuse": {
+        "_resolver": {
+            /**
+             * 一時間
+             */
+            "1hour": string;
+            /**
+             * 半日
+             */
+            "12hours": string;
+            /**
+             * 一日
+             */
+            "1day": string;
+            /**
+             * 一週間
+             */
+            "1week": string;
+            /**
+             * 一ヶ月
+             */
+            "1month": string;
+            /**
+             * 三ヶ月
+             */
+            "3months": string;
+            /**
+             * 六ヶ月
+             */
+            "6months": string;
+            /**
+             * 一年
+             */
+            "1year": string;
+            /**
+             * 無期限
+             */
+            "indefinitely": string;
+            /**
+             * この条件の有効期限
+             */
+            "expiresAt": string;
+            /**
+             * 通報先のパターン
+             */
+            "targetUserPattern": string;
+            /**
+             * 通報元のパターン
+             */
+            "reporterPattern": string;
+            /**
+             * 通報内容のパターン
+             */
+            "reportContentPattern": string;
+        };
+        /**
+         * 一覧
+         */
+        "list": string;
+        /**
+         * リソルバー
+         */
+        "resolver": string;
+    };
+    "_externalNavigationWarning": {
+        /**
+         * 外部サイトに移動します
+         */
+        "title": string;
+        /**
+         * {host}を離れて外部サイトに移動します
+         */
+        "description": ParameterizedString<"host">;
+        /**
+         * このデバイスで今後このドメインを信頼する
+         */
+        "trustThisDomain": string;
+        /**
+         * 外部サイトに移動する際の警告
+         */
+        "externalNavigationWarning": string;
+        /**
+         * 外部サイトに移動する際の警告を表示
+         */
+        "enableExternalNavigationWarning": string;
+        /**
+         * 信頼するドメインリスト
+         */
+        "trustedDomainList": string;
+        /**
+         * `http://`と`https://`を省略して入力してください。
+         */
+        "trustedDomainListDescription": string;
+        /**
+         * 改行で区切って設定します
+         */
+        "trustedDomainListDescription2": string;
+        /**
+         * 信頼するドメインリストのリセット
+         */
+        "deleteTrustedDomainList": string;
+    };
+    "_altWarning": {
+        /**
+         * ファイルに代替テキストが設定されていません。
+         */
+        "noAltWarning": string;
+        /**
+         * この設定は「設定 → アピアランス」で変更できます。
+         */
+        "noAltWarningDescription": string;
+    };
+    "_dice": {
+        /**
+         * サイコロを振る
+         */
+        "rollDice": string;
+        /**
+         * サイコロの数
+         */
+        "diceCount": string;
+        /**
+         * サイコロの面数
+         */
+        "diceFaces": string;
+    };
+    "_scheduledNoteDelete": {
+        /**
+         * 期限
+         */
+        "expiration": string;
+        /**
+         * 日時指定
+         */
+        "at": string;
+        /**
+         * 経過指定
+         */
+        "after": string;
+        /**
+         * 期日
+         */
+        "deadlineDate": string;
+        /**
+         * 時間
+         */
+        "deadlineTime": string;
+        /**
+         * 期間
+         */
+        "duration": string;
+    };
+    "_getQRCode": {
+        /**
+         * QRコードをスキャンする
+         */
+        "title": string;
+        /**
+         * 以下のQRコードをスキャンまたは共有できます。
+         */
+        "description": string;
+    };
+    "_searchSite": {
+        /**
+         * 検索エンジン
+         */
+        "title": string;
+        /**
+         * MFCの検索構文で検索できるサイトを変更します。
+         */
+        "description": string;
+        /**
+         * その他の検索エンジン
+         */
+        "otherSearchEngine": string;
+        /**
+         * その他の検索エンジンを使用します。
+         */
+        "otherDescription": string;
+        /**
+         * 検索クエリ
+         */
+        "query": string;
+        /**
+         * 検索エンジンが使用するクエリを入力します。(例: https://www.google.com/search?q=test の場合qを入れる)
+         */
+        "queryDescription": string;
+    };
+    "_keyboardShortCut": {
+        /**
+         * キーボードショートカット
+         */
+        "title": string;
+        /**
+         * クライアント上で使えるキーボードショートカットの一覧です。
+         */
+        "description": string;
+        /**
+         * ショートカット一覧
+         */
+        "list": string;
+        "_category": {
+            /**
+             * 一般
+             */
+            "general": string;
+            /**
+             * 投稿フォーム
+             */
+            "postForm": string;
+        };
+        "_general": {
+            /**
+             * 投稿フォームを開く
+             */
+            "openPostForm": string;
+            /**
+             * ダークモードを切り替える
+             */
+            "toggleDarkMode": string;
+            /**
+             * 検索ページに移動
+             */
+            "redirectToSearch": string;
+            /**
+             * キーボードショートカット一覧を見る
+             */
+            "viewKeyboardShortCutList": string;
+        };
+        "_postForm": {
+            /**
+             * 公開範囲を切り替える
+             */
+            "toggleVisibility": string;
+            /**
+             * 連合なしを切り替える
+             */
+            "toggleLocalOnly": string;
+            /**
+             * この機能は「設定 → CherryPick」から該当の機能を有効にすることで利用できます。
+             */
+            "featureWarn": string;
+            /**
+             * 投稿する
+             */
+            "sendPost": string;
+        };
+    };
+    "_weather": {
+        /**
+         * 湿度
+         */
+        "humidity": string;
+        /**
+         * 気圧
+         */
+        "pressure": string;
+        /**
+         * 降水量
+         */
+        "precipitation": string;
+    };
+    "_deliveryTargetControl": {
+        /**
+         * 配送先制御
+         */
+        "deliveryTargetControl": string;
+        /**
+         * 選択したサーバーのみに配送
+         */
+        "deliveryTargetInclude": string;
+        /**
+         * 選択したサーバーを除外して配送
+         */
+        "deliveryTargetExclude": string;
+        /**
+         * リモートサーバーのフォロワーがいません
+         */
+        "noFollowersFromRemoteServers": string;
+        /**
+         * サーバー一覧の読み込みに失敗しました
+         */
+        "loadError": string;
+        /**
+         * {count}人のフォロワー
+         */
+        "followersCount": ParameterizedString<"count">;
+        /**
+         * {count}件見つかりました（全{total}件中）
+         */
+        "searchResults": ParameterizedString<"count" | "total">;
+        /**
+         * 一部のサーバーにのみ公開
+         */
+        "deliveryTargetsInclude": string;
+        /**
+         * 一部のサーバーに非公開
+         */
+        "deliveryTargetsExclude": string;
+        /**
+         * 配送先が選択されています
+         */
+        "hasDeliveryTargets": string;
+    };
+    "_noteVisibilityLimit": {
+        /**
+         * ノートの公開範囲の制限
+         */
+        "label": string;
+        /**
+         * 制限なし
+         */
+        "none": string;
+        /**
+         * このアカウントで投稿できる公開範囲を自分で制限します。既存のノートには影響しません。
+         */
+        "description": string;
+        /**
+         * 設定 → プライバシー → ノートの公開範囲の制限で解除できます。
+         */
+        "personalLocked": string;
+        /**
+         * サーバーのロールのポリシーでロックされています。変更するにはサーバー管理者にお問い合わせください。
+         */
+        "roleLocked": string;
+        /**
+         * ダイレクトノートへの返信はダイレクトでのみ投稿できます。
+         */
+        "replyLocked": string;
+    };
+    /**
+     * 雪を降らせる
+     */
+    "snowEffect": string;
+    "_voiceRelay": {
+        /**
+         * 通話インフラのレンタル
+         */
+        "title": string;
+        /**
+         * 通話設定
+         */
+        "settingsTitle": string;
+        /**
+         * 通話の参加定員
+         */
+        "capacityTitle": string;
+        /**
+         * 録画の同時変換数
+         */
+        "recordingConversionsTitle": string;
+        /**
+         * 通話の録画を同時にいくつまで変換するかです。
+         */
+        "recordingConversionsDescription": string;
+        /**
+         * ルームの所有者を含む人数です。変更は新しい通話から適用され、進行中の通話の定員は変わりません。レンタルしたインフラを使う通話では、通話ごとにこの人数分の枠を提供元の容量から予約します。
+         */
+        "capacityDescription": string;
+        /**
+         * LiveKit接続
+         */
+        "livekitTitle": string;
+        /**
+         * 接続と優先する提供方法の変更はサーバーの再起動後に適用されます。他の設定を選ばない場合は従来のサーバー設定ファイルを使います。保存済みのシークレットを削除するには、先に別の設定を選んでください。
+         */
+        "livekitDescription": string;
+        /**
+         * LiveKit設定
+         */
+        "livekitSource": string;
+        /**
+         * サーバー設定ファイルを使う
+         */
+        "sourceYaml": string;
+        /**
+         * 以下の設定を使う
+         */
+        "sourceCustom": string;
+        /**
+         * 自前のLiveKitサーバーを使わない
+         */
+        "sourceDisabled": string;
+        /**
+         * 内部LiveKit URL
+         */
+        "livekitUrl": string;
+        /**
+         * APIキー
+         */
+        "livekitKey": string;
+        /**
+         * APIシークレット
+         */
+        "livekitSecret": string;
+        /**
+         * 空欄のままなら保存済みのシークレットを維持します。削除するには削除を選んでください。
+         */
+        "secretHelp": string;
+        /**
+         * 保存済みのシークレットを削除
+         */
+        "deleteSecret": string;
+        /**
+         * シークレットが保存されています。
+         */
+        "secretSet": string;
+        /**
+         * 新しい通話で優先する提供方法
+         */
+        "preference": string;
+        /**
+         * サーバー設定ファイルを使う
+         */
+        "preferYaml": string;
+        /**
+         * 自前のLiveKitを優先
+         */
+        "preferLocal": string;
+        /**
+         * レンタルしたインフラを優先
+         */
+        "preferRelay": string;
+        /**
+         * LiveKitを直接運用せず、承認された提供サーバーから通話インフラを借りられます。
+         */
+        "description": string;
+        /**
+         * 借りる
+         */
+        "consumer": string;
+        /**
+         * リレーアドレス
+         */
+        "origin": string;
+        /**
+         * シークレット
+         */
+        "keyRef": string;
+        /**
+         * 編集時に空欄にすると、現在のシークレットを使い続けます。
+         */
+        "keyHelp": string;
+        /**
+         * 承認を確認済み
+         */
+        "approved": string;
+        /**
+         * 接続確認が必要
+         */
+        "unchecked": string;
+        /**
+         * 接続・承認を確認
+         */
+        "check": string;
+        /**
+         * 予約 {reserved} / {max}枠・追加予約可能 {remaining}枠
+         */
+        "capacity": ParameterizedString<"reserved" | "max" | "remaining">;
+        /**
+         * メディア提供サーバー: {host}
+         */
+        "mediaProvider": ParameterizedString<"host">;
+        /**
+         * 借りている通話サーバーの定員に達しました。しばらくしてから再試行してください。
+         */
+        "full": string;
+        /**
+         * 通話提供サーバーに接続できず、現在の参加状況を確認できません。
+         */
+        "unreachable": string;
+        /**
+         * 通話の貸し出し承認または認証情報が無効です。管理者に連絡してください。
+         */
+        "revoked": string;
+    };
+    "_driveDeletion": {
+        /**
+         * 選択したファイル: {count}個
+         */
+        "selectedCount": ParameterizedString<"count">;
+        /**
+         * 選択した{count}個のファイルを削除しますか？削除すると元に戻せません。
+         */
+        "filesConfirm": ParameterizedString<"count">;
+        /**
+         * フォルダー「{name}」とすべてのサブフォルダー（ファイル合計{count}個）を削除しますか？削除すると元に戻せません。
+         */
+        "folderConfirm": ParameterizedString<"name" | "count">;
+        /**
+         * 投稿・添付・アイコン・バナーなどで使用中のファイルも削除され、表示できなくなる場合があります。
+         */
+        "scope": string;
+        /**
+         * 削除したファイル: {count}個。
+         */
+        "deletedFiles": ParameterizedString<"count">;
+        /**
+         * 削除したフォルダー: {count}個。
+         */
+        "deletedFolders": ParameterizedString<"count">;
+        /**
+         * 既に存在しないかアクセスできないファイル: {count}個。
+         */
+        "missingFiles": ParameterizedString<"count">;
+        /**
+         * 既に存在しないかアクセスできないフォルダー: {count}個。
+         */
+        "missingFolders": ParameterizedString<"count">;
+        /**
+         * 削除に失敗したファイル: {count}個。
+         */
+        "failedFiles": ParameterizedString<"count">;
+        /**
+         * 残ったファイル: {count}個。
+         */
+        "remainingFiles": ParameterizedString<"count">;
+        /**
+         * 残ったフォルダー: {count}個。
+         */
+        "remainingFolders": ParameterizedString<"count">;
+        /**
+         * 削除した項目はありません。
+         */
+        "noItemsDeleted": string;
+        /**
+         * 残った項目を確認して、もう一度削除してください。
+         */
+        "retry": string;
+        /**
+         * 削除が中断されました。残ったファイルとフォルダーを確認してください。
+         */
+        "interrupted": string;
+        /**
+         * 一度に削除できるのはファイル10,000個、フォルダー1,000個までです。分けて削除してください。
+         */
+        "tooMany": string;
+        /**
+         * 削除の確認の有効期限が切れました。再試行してください。
+         */
+        "expired": string;
+        /**
+         * 別の削除を実行中です。しばらくお待ちください。
+         */
+        "busy": string;
+        /**
+         * 削除するフォルダーが見つかりません。リストを再読み込みしてください。
+         */
+        "folderUnavailable": string;
+        /**
+         * 選択が正しくありません。削除するファイルかフォルダーを選び直してください。
+         */
+        "invalidSelection": string;
+        /**
+         * 削除を開始できませんでした。もう一度お試しください。
+         */
+        "prepareFailed": string;
+        /**
+         * 移動したファイル: {moved}個。失敗: {failed}個。失敗したファイルをもう一度移動してください。
+         */
+        "moveResult": ParameterizedString<"moved" | "failed">;
+    };
+    "_noteCleanup": {
+        "_defaultNames": {
+            /**
+             * ピン留めした自分のノート
+             */
+            "pinned": string;
+            /**
+             * お気に入りに登録した自分のノート
+             */
+            "favorite": string;
+            /**
+             * 自分のクリップに追加した自分のノート
+             */
+            "clip": string;
+            /**
+             * リアクションした自分のノート
+             */
+            "selfReaction": string;
+            /**
+             * 保存期間を過ぎた自分のノート
+             */
+            "age": string;
+        };
+        /**
+         * ノート整理
+         */
+        "title": string;
+        /**
+         * 削除したノートの添付ファイルをドライブに残す
+         */
+        "keepDriveFiles": string;
+        /**
+         * {link}の「{option}」がオンのため、削除したノートでしか使っていない添付ファイルも一緒に削除されます。
+         */
+        "keepDriveFilesOverridden": ParameterizedString<"link" | "option">;
+        /**
+         * ノート整理で削除されるノートにのみ適用されます。自分で削除するノートの添付ファイルも一緒に削除するには、{link}で「{option}」をオンにしてください。
+         */
+        "keepDriveFilesScope": ParameterizedString<"link" | "option">;
+        /**
+         * ドライブ設定
+         */
+        "driveSettingsLink": string;
+        /**
+         * 残す
+         */
+        "keep": string;
+        /**
+         * 削除する
+         */
+        "delete": string;
+        /**
+         * ルール名
+         */
+        "name": string;
+        /**
+         * ルールの役割
+         */
+        "action": string;
+        /**
+         * ルールを作成
+         */
+        "newRule": string;
+        /**
+         * 削除ルール
+         */
+        "deleteRules": string;
+        /**
+         * 残すルール
+         */
+        "keepRules": string;
+        /**
+         * 自動
+         */
+        "automaticShort": string;
+        /**
+         * 条件
+         */
+        "condition": string;
+        /**
+         * 条件を追加
+         */
+        "addCondition": string;
+        /**
+         * 削除されるノート
+         */
+        "notesToDelete": string;
+        /**
+         * すべて満たす
+         */
+        "all": string;
+        /**
+         * いずれかを満たす
+         */
+        "any": string;
+        /**
+         * キーワード
+         */
+        "keyword": string;
+        /**
+         * 作成からの経過期間
+         */
+        "age": string;
+        /**
+         * 受け取った反応数
+         */
+        "count": string;
+        /**
+         * ノートの状態
+         */
+        "flag": string;
+        /**
+         * 公開範囲
+         */
+        "visibility": string;
+        /**
+         * チャンネル
+         */
+        "channel": string;
+        /**
+         * 自分のクリップ
+         */
+        "clip": string;
+        /**
+         * ハッシュタグ
+         */
+        "hashtag": string;
+        /**
+         * 詳細設定
+         */
+        "advanced": string;
+        /**
+         * 正規表現を使う
+         */
+        "useRegex": string;
+        /**
+         * 正規表現のフラグ
+         */
+        "flags": string;
+        /**
+         * 改行で区切って複数指定できます。
+         */
+        "keywordHelp": string;
+        /**
+         * キーワードの検索範囲
+         */
+        "targets": string;
+        /**
+         * 本文
+         */
+        "text": string;
+        /**
+         * CW
+         */
+        "cw": string;
+        /**
+         * アンケート
+         */
+        "poll": string;
+        /**
+         * 添付の説明
+         */
+        "fileComment": string;
+        /**
+         * ファイル名
+         */
+        "fileName": string;
+        /**
+         * 比較
+         */
+        "operator": string;
+        /**
+         * 以上
+         */
+        "gte": string;
+        /**
+         * 超過
+         */
+        "gt": string;
+        /**
+         * 以下
+         */
+        "lte": string;
+        /**
+         * 未満
+         */
+        "lt": string;
+        /**
+         * 数値
+         */
+        "amount": string;
+        /**
+         * 期間の単位
+         */
+        "unit": string;
+        /**
+         * 秒
+         */
+        "seconds": string;
+        /**
+         * 分
+         */
+        "minutes": string;
+        /**
+         * 時間
+         */
+        "hours": string;
+        /**
+         * 日
+         */
+        "days": string;
+        /**
+         * 受け取ったリアクション数
+         */
+        "reactions": string;
+        /**
+         * 受け取ったリノート数
+         */
+        "renotes": string;
+        /**
+         * 自分が固定したノート
+         */
+        "pinned": string;
+        /**
+         * 自分がお気に入りにした自分のノート
+         */
+        "favorite": string;
+        /**
+         * 自分がリアクションした自分のノート
+         */
+        "selfReaction": string;
+        /**
+         * 自分がリノートした元の自分のノート
+         */
+        "selfRenote": string;
+        /**
+         * 返信
+         */
+        "reply": string;
+        /**
+         * 引用
+         */
+        "quote": string;
+        /**
+         * 添付ファイルあり
+         */
+        "files": string;
+        /**
+         * ローカルのみ
+         */
+        "localOnly": string;
+        /**
+         * 該当する
+         */
+        "yes": string;
+        /**
+         * 該当しない
+         */
+        "no": string;
+        /**
+         * 自分のすべてのクリップ（公開・非公開）
+         */
+        "allClips": string;
+        /**
+         * 指定した自分のクリップ
+         */
+        "selectedClips": string;
+        /**
+         * 名前で検索
+         */
+        "searchReferences": string;
+        /**
+         * この選択項目を確認できません。削除するか、別の対象を選んでください。
+         */
+        "missingReference": string;
+        /**
+         * 参照一覧を取得できませんでした。再試行してください。
+         */
+        "referenceError": string;
+        /**
+         * 参照をさらに読み込む
+         */
+        "moreReferences": string;
+        /**
+         * 複製
+         */
+        "duplicate": string;
+        /**
+         * 上へ移動
+         */
+        "up": string;
+        /**
+         * 下へ移動
+         */
+        "down": string;
+        /**
+         * 別のグループへ移動
+         */
+        "move": string;
+        /**
+         * 先頭
+         */
+        "root": string;
+        /**
+         * 未完成の条件があります。値・検索範囲・参照を入力してください。
+         */
+        "incomplete": string;
+        /**
+         * 条件の数または深さの上限を超えています。
+         */
+        "limitError": string;
+        /**
+         * 引き続き自動で整理する
+         */
+        "automatic": string;
+        /**
+         * 今すぐ整理
+         */
+        "request": string;
+        /**
+         * 整理を開始しました。
+         */
+        "queued": string;
+        /**
+         * 今回は新しい処理を登録しませんでした。
+         */
+        "notQueued": string;
+        /**
+         * 削除されるノートを今すぐ削除しますか？
+         */
+        "requestConfirm": string;
+        /**
+         * 整理を続けますか？
+         */
+        "automaticConfirmTitle": string;
+        /**
+         * 既に書いたノートも削除されます。今後も条件に合うノートを削除し続けます。
+         */
+        "automaticConfirm": string;
+        /**
+         * オンにする
+         */
+        "enable": string;
+        /**
+         * オフにする
+         */
+        "disable": string;
+        /**
+         * 「{name}」ルールをオンにしますか？
+         */
+        "enableConfirm": ParameterizedString<"name">;
+        /**
+         * 「{name}」ルールをオフにしますか？
+         */
+        "disableConfirm": ParameterizedString<"name">;
+        /**
+         * このルールに合うノートは削除しません。
+         */
+        "enableKeep": string;
+        /**
+         * このルールで保護していたノートも削除されることがあります。
+         */
+        "disableKeep": string;
+        /**
+         * このルールに合うノートを再び削除できるようになります。
+         */
+        "enableDelete": string;
+        /**
+         * このルールではノートを削除しなくなります。
+         */
+        "disableDelete": string;
+        /**
+         * このルールを削除しますか？
+         */
+        "removeRule": string;
+        /**
+         * 強調された条件を確認し、設定を修正してください。
+         */
+        "ruleError": string;
+        /**
+         * 処理を確認できませんでした。再試行してください。
+         */
+        "requestError": string;
+        /**
+         * ノート整理を中断しました
+         */
+        "notification": string;
+        /**
+         * 保護の判定に問題があり、削除を中断しました。
+         */
+        "notificationBody": string;
+        /**
+         * ノート整理が完了しました
+         */
+        "completedNotification": string;
+        /**
+         * ノート{n}件を整理しました。
+         */
+        "completedNotificationBody": ParameterizedString<"n">;
+        /**
+         * 条件の位置を変更しました。
+         */
+        "moved": string;
+        /**
+         * ノート整理が混み合っています。しばらくしてから再試行してください。
+         */
+        "busyError": string;
+        /**
+         * 今ノートを整理しています。整理が終わってから再度操作できます。
+         */
+        "inProgressError": string;
+        /**
+         * 選択したクリップを利用できません。別のクリップを選ぶか、この条件を修正してください。
+         */
+        "missingClipError": string;
+        /**
+         * 選択したチャンネルを利用できません。別のチャンネルを選ぶか、この条件を修正してください。
+         */
+        "missingChannelError": string;
+        /**
+         * 許可された長さでルール名を入力してください。
+         */
+        "nameError": string;
+        /**
+         * ルール数が上限に達しています。使わないルールを削除してから追加してください。
+         */
+        "ruleLimitError": string;
+        /**
+         * 自動整理は確認してからオンにできます。
+         */
+        "previewRequiredError": string;
+        /**
+         * オン・オフの切り替えには確認が必要です。
+         */
+        "confirmationError": string;
+        /**
+         * 選択したルールを利用できません。再読み込みしてルールを選び直してください。
+         */
+        "selectionError": string;
+        /**
+         * 残すルールでは自動整理を使えません。
+         */
+        "keepRunError": string;
+    };
+    "_annualRecap": {
+        /**
+         * 年間まとめ
+         */
+        "bannerTitle": string;
+        /**
+         * 今年の活動を一枚のカードで振り返りましょう。
+         */
+        "bannerDescription": string;
+        /**
+         * まとめを見る
+         */
+        "viewRecap": string;
+        /**
+         * 画像を保存
+         */
+        "saveImage": string;
+        /**
+         * 私の年間まとめ
+         */
+        "title": string;
+        /**
+         * 一番リノートされたノート
+         */
+        "renoted": string;
+        /**
+         * 一番リアクションされたノート
+         */
+        "reacted": string;
+        /**
+         * 今年の活動
+         */
+        "activity": string;
+        /**
+         * 投稿した日数
+         */
+        "days": string;
+        /**
+         * 最長連続投稿日数
+         */
+        "streak": string;
+        /**
+         * 一番使ったハッシュタグ
+         */
+        "tag": string;
+        /**
+         * よく使ったリアクション
+         */
+        "reactions": string;
+        /**
+         * 12月10日から31日まで（UTC）利用できます。
+         */
+        "unavailable": string;
+        /**
+         * 今年の集計対象の活動はありません。
+         */
+        "empty": string;
+    };
 }

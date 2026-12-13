@@ -43,6 +43,7 @@ export interface UseNoteProps {
 	note: Misskey.entities.Note;
 	pinned?: boolean;
 	mock?: boolean;
+	recap?: boolean;
 	withHardMute?: boolean;
 }
 
@@ -140,6 +141,7 @@ export function useNote(
 		note: appearNote,
 		parentNote: rawNote,
 		mock: props.mock,
+		snapshot: props.recap,
 	});
 
 	// 各種フラグ状態
