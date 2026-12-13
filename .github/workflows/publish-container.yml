@@ -38,7 +38,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/matchacookie-g/cerulean
+          images: ghcr.io/matchacookie-g/cerulean-2026.12.0
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=ref,event=branch
